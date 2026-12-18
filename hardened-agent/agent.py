@@ -37,7 +37,7 @@ You can only edit or read files in the current working directory, and it's child
 
 # https://docs.ollama.com/capabilities/tool-calling#python
 
-def query_lm(messages):
+def query_lm(messages) -> str | None:
     response: ChatResponse = chat(
         model='qwen3:8b',
         messages=messages,
@@ -84,7 +84,7 @@ Description: {tool.__doc__}
 Signature: {inspect.signature(tool)}
     """
 
-def get_full_system_prompt():
+def get_full_system_prompt() -> str:
     tool_str_repr = ""
     for tool_name in TOOL_REGISTRY:
         tool_str_repr += "TOOL\n===" + get_tool_str_representation(tool_name)
@@ -100,8 +100,9 @@ messages = [{
     "content": "List the files in the current directory"
 }]
 
-def run_coding_agent_loop():
+def run_coding_agent_loop() -> None:
     print("loop :)")
+    print("Hardened agent, with native Ollama calls")
     print(get_full_system_prompt())
 
 
