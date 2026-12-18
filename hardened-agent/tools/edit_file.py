@@ -2,6 +2,8 @@ from sandbox import sandboxed
 
 from typing import Any, Dict
 
+from helpers import resolve_abs_path
+
 @sandboxed()
 def edit_file_tool(path: str, old_str: str, new_str: str) -> Dict[str, Any]:
     """

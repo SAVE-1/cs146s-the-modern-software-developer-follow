@@ -2,7 +2,7 @@ from sandbox import sandboxed
 
 from typing import Any, Dict
 
-from ..helpers import resolve_abs_path
+from helpers import resolve_abs_path
 
 @sandboxed()
 def read_file_tool(filename: str) -> Dict[str, Any]:

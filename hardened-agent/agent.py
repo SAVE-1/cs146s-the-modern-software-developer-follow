@@ -1,8 +1,9 @@
+import inspect
 import re
 import subprocess
 import os
 
-from litellm import completion
+# from litellm import completion
 
 from ollama import chat
 from ollama import ChatResponse
@@ -11,8 +12,9 @@ from dotenv import load_dotenv
 
 import inspect
 
-from tools import read_file as read_file_tool, list_files as list_files_tool, edit_file as edit_file_tool
-
+from tools.read_file import read_file_tool
+from tools.list_files import list_files_tool
+from tools.edit_file import edit_file_tool
 
 load_dotenv()
 
@@ -74,20 +76,20 @@ TOOL_REGISTRY = {
     "edit_file": edit_file_tool 
 }
 
+def get_tool_str_representation(tool_name: str) -> str:
+    tool = TOOL_REGISTRY[tool_name]
+    return f"""
+Name: {tool_name}
+Description: {tool.__doc__}
+Signature: {inspect.signature(tool)}
+    """
+
 def get_full_system_prompt():
     tool_str_repr = ""
     for tool_name in TOOL_REGISTRY:
         tool_str_repr += "TOOL\n===" + get_tool_str_representation(tool_name)
         tool_str_repr += f"\n{"="*15}\n"
     return SYSTEM_PROMPT.format(tool_list_repr=tool_str_repr)
-
-def get_tool_str_representation(tool_name: str) -> str:
-    tool = TOOL_REGISTRY[tool_name]
-    return f"""
-    Name: {tool_name}
-    Description: {tool.__doc__}
-    Signature: {inspect.signature(tool)}
-    """
 
 # Main agent loop
 messages = [{
@@ -99,5 +101,9 @@ messages = [{
 }]
 
 def run_coding_agent_loop():
+    print("loop :)")
     print(get_full_system_prompt())
 
+
+if __name__ == "__main__":
+    run_coding_agent_loop()

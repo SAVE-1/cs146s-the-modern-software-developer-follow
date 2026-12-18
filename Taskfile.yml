@@ -11,6 +11,10 @@ tasks:
     cmds:
       - uv run agent.py
 
+  run3:
+    cmds:
+      - uv run hardened-agent/agent.py
+
   ollama:
     cmds:
       # "ollama serve" for whatever reason bugged out, so I'm just using this and then exiting the convo

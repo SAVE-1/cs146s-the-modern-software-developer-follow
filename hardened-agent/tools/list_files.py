@@ -3,7 +3,7 @@ from sandbox import sandboxed
 
 from typing import Any, Dict
 
-from ..helpers import resolve_abs_path
+from helpers import resolve_abs_path
 
 @sandboxed()
 def list_files_tool(path: str) -> Dict[str, Any]:
